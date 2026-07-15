@@ -1,30 +1,28 @@
 #!/usr/bin/env bash
-# claude-rc-spawn <session-name> <work-dir> [initial prompt]
-# Spawns an interactive Claude Code instance (Remote Control enabled) in a
-# detached tmux session. Survives logout; the tmux server keeps it alive.
+# claude-rc-spawn <name> <work-dir>
+# Spawns a named Claude Code Remote Control server in a detached tmux session.
+# It appears as a named connect target on claude.ai/code and in the Claude
+# mobile app; sessions started from there run in <work-dir>. Survives logout;
+# the tmux server keeps it alive.
 #
-#   attach:  tmux attach -t <session-name>   (detach: Ctrl-b d)
-#   peek:    tmux capture-pane -t <session-name> -p
-#   kill:    tmux kill-session -t <session-name>
+#   status:  tmux capture-pane -t <name> -p
+#   kill:    tmux kill-session -t <name>   (ends the server and its sessions)
 set -euo pipefail
 
-if [ $# -lt 2 ]; then
-  echo "usage: claude-rc-spawn <session-name> <work-dir> [initial prompt]" >&2
+if [ $# -ne 2 ]; then
+  echo "usage: claude-rc-spawn <name> <work-dir>" >&2
+  echo "note: there is no initial-prompt argument; sessions are started and" >&2
+  echo "      driven from claude.ai/code or the Claude mobile app" >&2
   exit 1
 fi
 
 name=$1
 dir=$2
-shift 2
 
 mkdir -p "$dir"
+tmux new-session -d -s "$name" -c "$dir" claude remote-control --name "$name"
 
-if [ $# -gt 0 ]; then
-  tmux new-session -d -s "$name" -c "$dir" claude --remote-control "$name" "$*"
-else
-  tmux new-session -d -s "$name" -c "$dir" claude --remote-control "$name"
-fi
-
-echo "spawned '$name' in $dir (remote control: $name)"
-echo "attach:  tmux attach -t $name"
-echo "peek:    tmux capture-pane -t $name -p"
+echo "spawned remote-control server '$name' in $dir"
+echo "connect: claude.ai/code or the Claude mobile app -> '$name'"
+echo "status:  tmux capture-pane -t $name -p"
+echo "kill:    tmux kill-session -t $name"

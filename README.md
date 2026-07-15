@@ -1,13 +1,15 @@
 # claude-rc-spawn
 
-Spawn independent, long-lived Claude Code instances on a server — each in a
-detached tmux session with [Remote Control](https://docs.claude.com/en/docs/claude-code)
-enabled, so it survives logout and can be driven from claude.ai or a phone.
+Spawn named, long-lived Claude Code
+[Remote Control](https://docs.claude.com/en/docs/claude-code) servers — each
+in a detached tmux session, so it survives logout. Every spawned server
+appears as a **named connect target** on claude.ai/code and in the Claude
+mobile app, where you start and drive sessions in its directory.
 
 **This tool is built to be operated by AI agents** (a "master" Claude Code
 session, or any agent with shell access), not by humans typing commands.
-Humans interact with the spawned workers through claude.ai, their phone, or
-`tmux attach` — see [What this is (for humans)](#what-this-is-for-humans).
+Humans interact with the spawned workers through claude.ai or their phone —
+see [What this is (for humans)](#what-this-is-for-humans).
 
 ## For AI agents: setup instructions
 
@@ -41,33 +43,33 @@ following. Every step is idempotent.
 That's it. Usage summary:
 
 ```sh
-claude-rc-spawn <session-name> <work-dir> [initial prompt]   # spawn a worker
-tmux ls                                                   # list workers
-tmux capture-pane -t <name> -p                            # read a worker's screen
-tmux send-keys -t <name> "text" Enter                     # message a worker
-tmux kill-session -t <name>                               # terminate a worker
+claude-rc-spawn <name> <work-dir>   # spawn a named remote-control server
+tmux ls                             # list spawned servers
+tmux capture-pane -t <name> -p      # check a server's status console
+tmux kill-session -t <name>         # terminate a server and its sessions
 ```
 
 ## What this is (for humans)
 
-The intended setup is one **master** Claude Code session per server (for
+The intended setup is one **master** Claude Code session per machine (for
 example a Remote Control session you talk to from your phone). When you have
 a new task, you tell the master; it runs `claude-rc-spawn` and a fresh,
-independent Claude Code **worker** starts:
+named Remote Control **server** starts:
 
 - in its own tmux session, detached — it keeps running after you log out,
   because the tmux server keeps it alive;
-- in the working directory you chose (created if missing);
-- with **Remote Control enabled**, so it immediately appears in your session
-  list on claude.ai and you can talk to it from a browser or phone;
-- optionally with an initial prompt, so it starts working right away.
+- rooted in the working directory you chose (created if missing);
+- registered as a **named connect target** on claude.ai/code and in the
+  Claude mobile app — open it there to start sessions in that directory
+  (up to 32 concurrent).
 
-You can also attach to any worker directly in a terminal with
-`tmux attach -t <name>` (detach again with `Ctrl-b d`).
+Interaction happens entirely through claude.ai or the mobile app; the tmux
+pane only shows the server's status console (connection state and a QR
+code), not a chat. To shut a worker down, kill its tmux session.
 
-There is no daemon and no state: `claude-rc-spawn` is a ~30-line wrapper around
-`tmux new-session -d ... claude --remote-control`. tmux is the process
-manager; claude.ai is the UI.
+There is no extra daemon and no state of its own: `claude-rc-spawn` is a
+~25-line wrapper around `tmux new-session -d ... claude remote-control
+--name`. tmux is the process manager; claude.ai is the UI.
 
 ### Requirements
 
@@ -77,20 +79,24 @@ manager; claude.ai is the UI.
 
 ### Security notes
 
-Workers inherit your local Claude Code configuration — including the default
-permission mode. If your default is bypass-permissions, every spawned worker
-runs without confirmation prompts. Spawn workers only for tasks where that is
-acceptable, or change your default permission mode.
+Sessions spawned under these servers inherit your local Claude Code
+configuration — including the default permission mode. If your default is
+bypass-permissions, every session runs without confirmation prompts. Spawn
+servers only for work where that is acceptable, or change your default
+permission mode (the underlying `claude remote-control` also accepts
+`--permission-mode`).
 
 ## 日本語での説明
 
-サーバー上に1つ「マスター」の Claude Code（例: Remote Control セッション）を
+マシン上に1つ「マスター」の Claude Code（例: Remote Control セッション）を
 置き、やりたいことができたらマスターに頼む運用を想定したツールです。マスターが
-`claude-rc-spawn <名前> <作業ディレクトリ> [初期プロンプト]` を実行すると、独立した
-Claude Code ワーカーがデタッチ済み tmux セッション内で起動します。ログアウト後も
-生き続け、Remote Control 有効で起動するので claude.ai やスマホからそのまま操作
-できます。ターミナルから直接触る場合は `tmux attach -t <名前>`（`Ctrl-b d` で
-デタッチ）。実体は tmux の薄いラッパーで、デーモンも状態も持ちません。
+`claude-rc-spawn <名前> <作業ディレクトリ>` を実行すると、名前付きの Remote
+Control サーバーがデタッチ済み tmux セッション内で起動します。ログアウト後も
+生き続け、claude.ai/code や Claude モバイルアプリに**名前付きの接続先**として
+現れるので、そこからそのディレクトリでセッションを開始・操作できます。tmux 側は
+接続状態と QR コードを表示するステータスコンソールで、チャットはできません。
+終了させたいときは tmux セッションを kill します。実体は tmux の薄いラッパーで、
+独自のデーモンも状態も持ちません。
 
 AI エージェントにこのツールを使わせたい場合は、リポジトリの URL を渡して
 「この機能を使えるようにして」と伝えれば、上の *For AI agents* 節の手順で

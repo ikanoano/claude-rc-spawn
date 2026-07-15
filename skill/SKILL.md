@@ -1,32 +1,34 @@
 ---
 name: claude-rc-spawn
-description: Spawn an independent, long-lived Claude Code worker in a detached tmux session with Remote Control enabled. Use when the user asks to start a separate Claude Code instance/worker/agent for a task, run Claude Code in another directory in the background, or set up work that must survive logout and be reachable from claude.ai or a phone.
+description: Spawn a named, long-lived Claude Code Remote Control server in a detached tmux session; it appears as a named connect target on claude.ai/code and the Claude mobile app, where sessions are started and driven. Use when the user asks to set up a separate Claude Code instance/worker/connect target for a task or directory that must survive logout.
 ---
 
 # claude-rc-spawn
 
-Spawn a worker:
+Spawn a named Remote Control server:
 
 ```
-claude-rc-spawn <session-name> <work-dir> [initial prompt]
+claude-rc-spawn <name> <work-dir>
 ```
 
-- `session-name`: short task slug; names both the tmux session and the
-  Remote Control session shown on claude.ai.
-- `work-dir`: created if missing; use the project directory.
-- Optional prompt is submitted as the worker's first message.
+- `name`: short task slug; names both the tmux session and the connect
+  target shown on claude.ai/code and the mobile app.
+- `work-dir`: created if missing; sessions started from claude.ai run here.
+- There is no initial-prompt argument and no direct chat input on the
+  server console: the worker gets its task from whoever connects via
+  claude.ai/code or the mobile app.
 
-Manage workers with tmux:
+Manage servers with tmux:
 
 ```
-tmux ls                                # list workers
-tmux capture-pane -t <name> -p         # read worker's screen
-tmux send-keys -t <name> "text" Enter  # send input to worker
-tmux kill-session -t <name>            # terminate worker
+tmux ls                          # list spawned servers
+tmux capture-pane -t <name> -p   # check the server's status console
+tmux kill-session -t <name>      # terminate the server and its sessions
 ```
 
 Cautions:
 
-- Workers inherit the local Claude Code config, including permission mode.
-- Check `tmux ls` before reusing a session name.
-- Confirm with the user before killing a worker that may have unfinished work.
+- Sessions inherit the local Claude Code config, including permission mode.
+- Check `tmux ls` before reusing a name.
+- Killing a server ends all its sessions immediately; confirm with the user
+  first if work may be unfinished.
