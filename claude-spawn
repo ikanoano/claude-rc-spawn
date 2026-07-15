@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# claude-spawn <session-name> <work-dir> [initial prompt]
+# Spawns an interactive Claude Code instance (Remote Control enabled) in a
+# detached tmux session. Survives logout; the tmux server keeps it alive.
+#
+#   attach:  tmux attach -t <session-name>   (detach: Ctrl-b d)
+#   peek:    tmux capture-pane -t <session-name> -p
+#   kill:    tmux kill-session -t <session-name>
+set -euo pipefail
+
+if [ $# -lt 2 ]; then
+  echo "usage: claude-spawn <session-name> <work-dir> [initial prompt]" >&2
+  exit 1
+fi
+
+name=$1
+dir=$2
+shift 2
+
+mkdir -p "$dir"
+
+if [ $# -gt 0 ]; then
+  tmux new-session -d -s "$name" -c "$dir" claude --remote-control "$name" "$*"
+else
+  tmux new-session -d -s "$name" -c "$dir" claude --remote-control "$name"
+fi
+
+echo "spawned '$name' in $dir (remote control: $name)"
+echo "attach:  tmux attach -t $name"
+echo "peek:    tmux capture-pane -t $name -p"
