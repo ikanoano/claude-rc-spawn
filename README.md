@@ -61,11 +61,14 @@ named Remote Control **server** starts:
 - rooted in the working directory you chose (created if missing);
 - registered as a **named connect target** on claude.ai/code and in the
   Claude mobile app — open it there to start sessions in that directory
-  (up to 32 concurrent).
+  (up to 32 concurrent). The target is labeled with the directory's
+  basename, so pick a directory named after the task.
 
 Interaction happens entirely through claude.ai or the mobile app; the tmux
 pane only shows the server's status console (connection state and a QR
-code), not a chat. To shut a worker down, kill its tmux session.
+code), not a chat. To shut a worker down, kill its tmux session. Note that
+the environment stays listed on claude.ai even after the server is killed;
+remove stale entries from the claude.ai UI.
 
 There is no extra daemon and no state of its own: `claude-rc-spawn` is a
 ~25-line wrapper around `tmux new-session -d ... claude remote-control
@@ -93,7 +96,10 @@ permission mode (the underlying `claude remote-control` also accepts
 `claude-rc-spawn <名前> <作業ディレクトリ>` を実行すると、名前付きの Remote
 Control サーバーがデタッチ済み tmux セッション内で起動します。ログアウト後も
 生き続け、claude.ai/code や Claude モバイルアプリに**名前付きの接続先**として
-現れるので、そこからそのディレクトリでセッションを開始・操作できます。tmux 側は
+現れるので、そこからそのディレクトリでセッションを開始・操作できます。接続先の
+表示名は作業ディレクトリの basename になるため、タスク名のディレクトリを切るのが
+おすすめです（サーバーを kill しても claude.ai 側の一覧には環境が残るので、不要に
+なったら claude.ai の UI から削除してください）。tmux 側は
 接続状態と QR コードを表示するステータスコンソールで、チャットはできません。
 終了させたいときは tmux セッションを kill します。実体は tmux の薄いラッパーで、
 独自のデーモンも状態も持ちません。

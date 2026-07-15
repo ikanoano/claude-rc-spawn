@@ -11,9 +11,11 @@ Spawn a named Remote Control server:
 claude-rc-spawn <name> <work-dir>
 ```
 
-- `name`: short task slug; names both the tmux session and the connect
-  target shown on claude.ai/code and the mobile app.
+- `name`: short task slug; names the tmux session and the pre-created
+  session inside the environment.
 - `work-dir`: created if missing; sessions started from claude.ai run here.
+  **The connect target on claude.ai is labeled with this directory's
+  basename**, so make the basename match `name` (e.g. `~/projects/<name>`).
 - There is no initial-prompt argument and no direct chat input on the
   server console: the worker gets its task from whoever connects via
   claude.ai/code or the mobile app.
@@ -32,3 +34,6 @@ Cautions:
 - Check `tmux ls` before reusing a name.
 - Killing a server ends all its sessions immediately; confirm with the user
   first if work may be unfinished.
+- Environments persist in the claude.ai list even after the server is
+  killed; removing the stale entry must be done from the claude.ai UI.
+  Spawn deliberately — avoid throwaway spawns that litter the list.

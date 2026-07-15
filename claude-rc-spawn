@@ -23,6 +23,11 @@ mkdir -p "$dir"
 tmux new-session -d -s "$name" -c "$dir" claude remote-control --name "$name"
 
 echo "spawned remote-control server '$name' in $dir"
+if [ "$(basename "$dir")" != "$name" ]; then
+  echo "note: claude.ai lists connect targets by directory name, so this one" >&2
+  echo "      appears as '$(basename "$dir")', not '$name'; use a work-dir" >&2
+  echo "      whose basename is the task name to avoid the mismatch" >&2
+fi
 echo "connect: claude.ai/code or the Claude mobile app -> '$name'"
 echo "status:  tmux capture-pane -t $name -p"
 echo "kill:    tmux kill-session -t $name"
