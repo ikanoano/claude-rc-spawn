@@ -1,13 +1,13 @@
-# Rule: claude-spawn — spawning Claude Code worker instances
+# Rule: claude-rc-spawn — spawning Claude Code worker instances
 
 Copy this file's contents into your persistent instructions (CLAUDE.md,
-AGENTS.md, agent memory, or equivalent) after installing claude-spawn.
+AGENTS.md, agent memory, or equivalent) after installing claude-rc-spawn.
 
 ---
 
-## claude-spawn
+## claude-rc-spawn
 
-`claude-spawn` spawns an independent, long-lived Claude Code instance in a
+`claude-rc-spawn` spawns an independent, long-lived Claude Code instance in a
 detached tmux session with Remote Control enabled. The instance survives
 logout and can be controlled from claude.ai or a phone. Use it when the user
 asks to start a separate Claude Code instance/worker for a task, especially
@@ -16,7 +16,7 @@ in another directory or for work that should outlive the current session.
 **Spawn:**
 
 ```
-claude-spawn <session-name> <work-dir> [initial prompt]
+claude-rc-spawn <session-name> <work-dir> [initial prompt]
 ```
 
 - `session-name` names both the tmux session and the Remote Control session;

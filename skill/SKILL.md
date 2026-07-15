@@ -1,14 +1,14 @@
 ---
-name: claude-spawn
+name: claude-rc-spawn
 description: Spawn an independent, long-lived Claude Code worker in a detached tmux session with Remote Control enabled. Use when the user asks to start a separate Claude Code instance/worker/agent for a task, run Claude Code in another directory in the background, or set up work that must survive logout and be reachable from claude.ai or a phone.
 ---
 
-# claude-spawn
+# claude-rc-spawn
 
 Spawn a worker:
 
 ```
-claude-spawn <session-name> <work-dir> [initial prompt]
+claude-rc-spawn <session-name> <work-dir> [initial prompt]
 ```
 
 - `session-name`: short task slug; names both the tmux session and the

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# claude-spawn <session-name> <work-dir> [initial prompt]
+# claude-rc-spawn <session-name> <work-dir> [initial prompt]
 # Spawns an interactive Claude Code instance (Remote Control enabled) in a
 # detached tmux session. Survives logout; the tmux server keeps it alive.
 #
@@ -9,7 +9,7 @@
 set -euo pipefail
 
 if [ $# -lt 2 ]; then
-  echo "usage: claude-spawn <session-name> <work-dir> [initial prompt]" >&2
+  echo "usage: claude-rc-spawn <session-name> <work-dir> [initial prompt]" >&2
   exit 1
 fi
 

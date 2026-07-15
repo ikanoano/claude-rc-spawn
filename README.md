@@ -1,4 +1,4 @@
-# claude-spawn
+# claude-rc-spawn
 
 Spawn independent, long-lived Claude Code instances on a server — each in a
 detached tmux session with [Remote Control](https://docs.claude.com/en/docs/claude-code)
@@ -18,19 +18,19 @@ following. Every step is idempotent.
    script into `~/.local/bin`, so the clone must not be temporary):
 
    ```sh
-   git clone <this-repo-url> ~/.local/share/claude-spawn
-   ~/.local/share/claude-spawn/install.sh
+   git clone <this-repo-url> ~/.local/share/claude-rc-spawn
+   ~/.local/share/claude-rc-spawn/install.sh
    ```
 
    If `~/.claude` exists, the installer also registers a Claude Code skill at
-   `~/.claude/skills/claude-spawn/SKILL.md` so future Claude Code sessions
+   `~/.claude/skills/claude-rc-spawn/SKILL.md` so future Claude Code sessions
    discover the tool automatically.
 
-2. **Verify**: run `claude-spawn` with no arguments; it must print a usage
+2. **Verify**: run `claude-rc-spawn` with no arguments; it must print a usage
    line. Requirements: `tmux` and the `claude` CLI (logged in) on PATH.
 
 3. **Persist the usage rule**: copy the contents of
-   [`rules/claude-spawn-usage.md`](rules/claude-spawn-usage.md) into your own
+   [`rules/claude-rc-spawn-usage.md`](rules/claude-rc-spawn-usage.md) into your own
    persistent instructions — `CLAUDE.md`, `AGENTS.md`, agent memory, or
    whatever your harness uses — so you remember when and how to use this tool
    in future sessions. If the skill was installed in step 1 and Claude Code is
@@ -39,7 +39,7 @@ following. Every step is idempotent.
 That's it. Usage summary:
 
 ```sh
-claude-spawn <session-name> <work-dir> [initial prompt]   # spawn a worker
+claude-rc-spawn <session-name> <work-dir> [initial prompt]   # spawn a worker
 tmux ls                                                   # list workers
 tmux capture-pane -t <name> -p                            # read a worker's screen
 tmux send-keys -t <name> "text" Enter                     # message a worker
@@ -50,7 +50,7 @@ tmux kill-session -t <name>                               # terminate a worker
 
 The intended setup is one **master** Claude Code session per server (for
 example a Remote Control session you talk to from your phone). When you have
-a new task, you tell the master; it runs `claude-spawn` and a fresh,
+a new task, you tell the master; it runs `claude-rc-spawn` and a fresh,
 independent Claude Code **worker** starts:
 
 - in its own tmux session, detached — it keeps running after you log out,
@@ -63,7 +63,7 @@ independent Claude Code **worker** starts:
 You can also attach to any worker directly in a terminal with
 `tmux attach -t <name>` (detach again with `Ctrl-b d`).
 
-There is no daemon and no state: `claude-spawn` is a ~30-line wrapper around
+There is no daemon and no state: `claude-rc-spawn` is a ~30-line wrapper around
 `tmux new-session -d ... claude --remote-control`. tmux is the process
 manager; claude.ai is the UI.
 
@@ -84,7 +84,7 @@ acceptable, or change your default permission mode.
 
 サーバー上に1つ「マスター」の Claude Code（例: Remote Control セッション）を
 置き、やりたいことができたらマスターに頼む運用を想定したツールです。マスターが
-`claude-spawn <名前> <作業ディレクトリ> [初期プロンプト]` を実行すると、独立した
+`claude-rc-spawn <名前> <作業ディレクトリ> [初期プロンプト]` を実行すると、独立した
 Claude Code ワーカーがデタッチ済み tmux セッション内で起動します。ログアウト後も
 生き続け、Remote Control 有効で起動するので claude.ai やスマホからそのまま操作
 できます。ターミナルから直接触る場合は `tmux attach -t <名前>`（`Ctrl-b d` で
