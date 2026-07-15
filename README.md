@@ -30,11 +30,13 @@ following. Every step is idempotent.
    line. Requirements: `tmux` and the `claude` CLI (logged in) on PATH.
 
 3. **Persist the usage rule**: copy the contents of
-   [`rules/claude-rc-spawn-usage.md`](rules/claude-rc-spawn-usage.md) into your own
-   persistent instructions — `CLAUDE.md`, `AGENTS.md`, agent memory, or
-   whatever your harness uses — so you remember when and how to use this tool
-   in future sessions. If the skill was installed in step 1 and Claude Code is
-   your only harness, the skill covers this and you may skip it.
+   [`skill/SKILL.md`](skill/SKILL.md) into your own persistent instructions —
+   `CLAUDE.md`, `AGENTS.md`, agent memory, or whatever your harness uses — so
+   you remember when and how to use this tool in future sessions. (The
+   frontmatter `description` tells you when to reach for it; keep or drop the
+   frontmatter as your format requires.) If the skill was installed in step 1
+   and Claude Code is your only harness, skip this — the skill already covers
+   it.
 
 That's it. Usage summary:
 
