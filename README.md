@@ -18,7 +18,7 @@ following. Every step is idempotent.
    script into `~/.local/bin`, so the clone must not be temporary):
 
    ```sh
-   git clone <this-repo-url> ~/.local/share/claude-rc-spawn
+   git clone https://github.com/ikanoano/claude-rc-spawn.git ~/.local/share/claude-rc-spawn
    ~/.local/share/claude-rc-spawn/install.sh
    ```
 
